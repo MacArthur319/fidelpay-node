@@ -1,0 +1,53 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+contracts/private/
+
+# Dependencies
+node_modules
+
+# Generated build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Package archives
+*.tgz
+*.tar.gz
+
+# Environment and authentication
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+tmp/
+.temp/
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local IDE configuration
+.idea/
+.vscode/
+
+# Private operational evidence
+evidence/
+artifacts/
+secrets/

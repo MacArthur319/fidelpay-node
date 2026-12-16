@@ -1,0 +1,78 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FidelPay Public API",
+    "version": "2027-03-15",
+    "description": "Authenticate with a dashboard-issued API key in the Authorization header. Secret keys use sk_test_ or sk_live_ prefixes and are for trusted server-side use. Publishable keys use pk_test_ or pk_live_ prefixes; no endpoints in this contract currently accept publishable-key authentication."
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/external/payment-intents": {
+      "post": {
+        "operationId": "createPaymentIntent",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentIntentCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Payment intent"
+          }
+        }
+      }
+    },
+    "/api/v1/external/refunds": {
+      "post": {
+        "operationId": "createRefund",
+        "responses": {
+          "200": {
+            "description": "Refund"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Send `Bearer <API_KEY>`. Secret keys are required for the endpoints in this contract; publishable keys are denied until a client-safe endpoint is explicitly supported."
+      }
+    },
+    "schemas": {
+      "PaymentIntentCreate": {
+        "type": "object",
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
