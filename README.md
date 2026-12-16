@@ -1,5 +1,29 @@
 # FidelPay Node.js SDK
 
+
+## Developer documentation
+
+Visit the official [FidelPay Developer Portal](https://docs.fidelpay.net)
+for integration guides, API reference material, SDK examples and
+webhook verification guidance.
+
+| Resource | Documentation |
+| --- | --- |
+| Getting started | [Quickstart](https://docs.fidelpay.net/quickstart) |
+| Authentication | [API authentication](https://docs.fidelpay.net/authentication) |
+| API reference | [API reference](https://docs.fidelpay.net/api-reference/overview) |
+| Node.js SDK | [Installation](https://docs.fidelpay.net/sdks/node/installation) |
+| SDK configuration | [Configuration](https://docs.fidelpay.net/sdks/node/configuration) |
+| Payments | [Payment integration](https://docs.fidelpay.net/sdks/node/payments) |
+| Refunds | [Refund integration](https://docs.fidelpay.net/sdks/node/refunds) |
+| Webhooks | [Webhook integration](https://docs.fidelpay.net/sdks/node/webhooks) |
+| Release history | [Changelog](https://docs.fidelpay.net/changelog/overview) |
+
+Review the documented environment restrictions and operation
+availability before implementing financial workflows.
+
+
+
 The official server-side JavaScript and TypeScript SDK
 for integrating applications with FidelPay.
 
