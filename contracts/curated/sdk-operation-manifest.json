@@ -1,0 +1,95 @@
+{
+  "sdkVersion": "0.4.0",
+  "backendRelease": "R142",
+  "backendArtifactSha256": "d75f08e8d211f01f701eb93595585fb2caf28856cdb3b98e93bd99cf9a6270e9",
+  "operations": [
+    {
+      "name": "paymentIntents.create",
+      "method": "POST",
+      "path": "/api/v1/external/payment-intents",
+      "explicitGatewayMapping": true
+    },
+    {
+      "name": "paymentIntents.retrieve",
+      "method": "GET",
+      "path": "/api/v1/external/payment-intents/{id}",
+      "explicitGatewayMapping": true
+    },
+    {
+      "name": "paymentIntents.list",
+      "method": "GET",
+      "path": "/api/v1/external/payment-intents",
+      "explicitGatewayMapping": true,
+      "customPaginationQualified": false
+    },
+    {
+      "name": "refunds.create",
+      "method": "POST",
+      "path": "/api/v1/external/refunds",
+      "explicitGatewayMapping": false
+    },
+    {
+      "name": "refunds.retrieve",
+      "method": "GET",
+      "path": "/api/v1/external/refunds/{id}",
+      "explicitGatewayMapping": true
+    },
+    {
+      "name": "paymentIntents.confirm",
+      "method": "POST",
+      "path": "/api/v1/external/payment-intents/{id}/confirm",
+      "environment": "TEST",
+      "experimental": true,
+      "publicGatewayQualified": false
+    }
+  ],
+  "authenticatedRuntimeQualified": false,
+  "responseSchemasComplete": false,
+  "webhookVerificationQualified": false,
+  "apiVersionHeaderRuntimeQualified": false,
+  "paymentPagination": {
+    "parameters": [
+      "limit",
+      "offset"
+    ],
+    "limitMinimum": 1,
+    "limitMaximum": 100,
+    "responseFields": [
+      "object",
+      "data",
+      "has_more",
+      "limit",
+      "offset"
+    ]
+  },
+  "merchantWebhookProtocol": {
+    "algorithm": "HMAC-SHA256",
+    "timestampUnit": "epoch-seconds",
+    "encoding": "hex",
+    "signedContent": "timestamp.rawPayload",
+    "signatureHeader": "X-FidelPay-Signature",
+    "timestampHeader": "X-FidelPay-Timestamp",
+    "signatureFormat": "t=<timestamp>,v1=<hex>",
+    "sdkDefaultToleranceSeconds": 300
+  },
+  "externalConfirmation": {
+    "method": "POST",
+    "path": "/api/v1/external/payment-intents/{id}/confirm",
+    "environment": "TEST",
+    "keyType": "SECRET",
+    "scope": "payments.write",
+    "paymentIdPattern": "pi_[A-Za-z0-9_-]{1,60}",
+    "idempotencyRequired": true,
+    "idempotencyKeyPattern": "[A-Za-z0-9_.:-]{1,128}",
+    "duplicateIdempotencyHeadersAllowed": false,
+    "requestBody": {},
+    "queryParametersAllowed": false,
+    "sdkMethodEnabled": true,
+    "experimentalOptInRequired": true,
+    "liveConfirmationEnabled": false,
+    "publicGatewayQualified": false,
+    "authenticatedExecutionQualified": false,
+    "responseSchemaQualified": false
+  },
+  "webhookDeliveryIntegrationQualified": false
+}

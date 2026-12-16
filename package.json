@@ -1,0 +1,62 @@
+{
+  "name": "@fidelpay/node",
+  "version": "0.4.0",
+  "description": "Official FidelPay server-side JavaScript and TypeScript SDK",
+  "private": false,
+  "author": "Fidel Platforms",
+  "license": "MIT",
+  "homepage": "https://www.fidelpay.net",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "keywords": [
+    "fidelpay",
+    "payments",
+    "financial-infrastructure",
+    "typescript",
+    "javascript",
+    "sdk"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs && node scripts/finalize-build.mjs",
+    "typecheck": "tsc -p tsconfig.esm.json --noEmit",
+    "test": "node --test tests/unit/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  },
+  "main": "./dist/cjs/require.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/require.d.cts",
+        "default": "./dist/cjs/require.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false
+}
