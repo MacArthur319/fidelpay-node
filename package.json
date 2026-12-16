@@ -38,7 +38,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "openapi-typescript": "7.13.0",
     "typescript": "5.9.3"
   },
